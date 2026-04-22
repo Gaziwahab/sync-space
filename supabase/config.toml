@@ -1,0 +1,10 @@
+project_id = "lvgseihcxxwwcjxqfehg"
+
+[functions.agent-orchestrator]
+verify_jwt = false
+
+[functions.react-orchestrator]
+verify_jwt = false
+
+[functions.agent-chat]
+verify_jwt = false

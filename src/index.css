@@ -1,0 +1,240 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    /* Base Colors - More vibrant and premium light mode */
+    --background: 210 20% 98%;
+    --foreground: 222 47% 11%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222 47% 11%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222 47% 11%;
+
+    --primary: 25 95% 53%;
+    --primary-foreground: 0 0% 100%;
+
+    --secondary: 220 14% 92%;
+    --secondary-foreground: 222 47% 11%;
+
+    --muted: 220 14% 94%;
+    --muted-foreground: 220 15% 46%;
+
+    --accent: 310 85% 60%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 220 15% 90%;
+    --input: 220 15% 90%;
+    --ring: 25 95% 53%;
+
+    --radius: 1rem;
+
+    --sidebar-background: 210 20% 98%;
+    --sidebar-foreground: 240 5.3% 26.1%;
+    --sidebar-primary: 25 95% 53%;
+    --sidebar-primary-foreground: 0 0% 100%;
+    --sidebar-accent: 240 4.8% 90%;
+    --sidebar-accent-foreground: 240 5.9% 10%;
+    --sidebar-border: 220 13% 85%;
+    --sidebar-ring: 25 95% 53%;
+
+    /* Premium Accents */
+    --glow: 25 95% 53%;
+    --success: 150 84% 44%;
+    --warning: 38 92% 50%;
+  }
+
+  .dark {
+    /* Base Colors - Sleek, deep dark mode */
+    --background: 230 25% 6%;
+    --foreground: 220 20% 95%;
+
+    --card: 230 20% 10%;
+    --card-foreground: 220 20% 95%;
+
+    --popover: 230 20% 10%;
+    --popover-foreground: 220 20% 95%;
+
+    --primary: 25 90% 60%;
+    --primary-foreground: 230 25% 6%;
+
+    --secondary: 230 18% 16%;
+    --secondary-foreground: 220 20% 95%;
+
+    --muted: 230 18% 14%;
+    --muted-foreground: 220 15% 65%;
+
+    --accent: 310 90% 65%;
+    --accent-foreground: 0 0% 100%;
+
+    --destructive: 0 72% 55%;
+    --destructive-foreground: 0 0% 100%;
+
+    --border: 230 18% 18%;
+    --input: 230 18% 18%;
+    --ring: 25 90% 60%;
+
+    --sidebar-background: 230 25% 8%;
+    --sidebar-foreground: 220 20% 90%;
+    --sidebar-primary: 25 90% 60%;
+    --sidebar-primary-foreground: 230 25% 6%;
+    --sidebar-accent: 230 18% 14%;
+    --sidebar-accent-foreground: 220 20% 90%;
+    --sidebar-border: 230 18% 16%;
+    --sidebar-ring: 25 90% 60%;
+
+    --glow: 25 90% 60%;
+    --success: 150 84% 50%;
+    --warning: 38 92% 55%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground font-sans transition-colors duration-500 ease-in-out;
+    font-family: 'Outfit', sans-serif;
+    /* Soft mesh gradient background */
+    background-image: 
+      radial-gradient(circle at 15% 50%, rgba(var(--primary), 0.05), transparent 40%),
+      radial-gradient(circle at 85% 30%, rgba(var(--accent), 0.05), transparent 40%);
+    background-attachment: fixed;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Outfit', sans-serif;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, .font-mono {
+    font-family: 'JetBrains Mono', monospace;
+  }
+}
+
+@layer utilities {
+  .glass {
+    @apply bg-card/40 backdrop-blur-2xl border border-white/20 dark:border-white/10;
+  }
+
+  /* Text Gradients */
+  .text-gradient {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
+  }
+
+  .text-gradient-purple {
+    @apply bg-clip-text text-transparent;
+    background-image: linear-gradient(135deg, #a855f7, #ec4899);
+  }
+
+  /* 3D Claymorphism System */
+  /* Premium, deep 3D cards */
+  .clay-card {
+    @apply bg-card rounded-[2rem] border-0 transition-all duration-300;
+    box-shadow: 
+      /* Outer depth drop shadow */
+      16px 16px 32px -10px rgba(0, 0, 0, 0.08),
+      -12px -12px 32px -10px rgba(255, 255, 255, 0.9),
+      /* Soft inner highlight */
+      inset 2px 2px 5px rgba(255, 255, 255, 0.8),
+      /* Inner shadow for thickness */
+      inset -1px -1px 3px rgba(0, 0, 0, 0.03);
+  }
+
+  .dark .clay-card {
+    @apply bg-card;
+    box-shadow: 
+      /* Outer depth drop shadow */
+      16px 16px 32px -10px rgba(0, 0, 0, 0.6),
+      -8px -8px 24px -10px rgba(255, 255, 255, 0.03),
+      /* Soft inner highlight */
+      inset 2px 2px 5px rgba(255, 255, 255, 0.08),
+      /* Inner shadow for thickness */
+      inset -2px -2px 10px rgba(0, 0, 0, 0.4);
+  }
+
+  /* Elevated puffy buttons */
+  .clay-btn {
+    @apply relative bg-primary text-primary-foreground rounded-2xl transition-all duration-200;
+    box-shadow: 
+      /* Drop shadow */
+      4px 6px 14px -3px rgba(var(--primary), 0.4),
+      /* Inner top highlight (makes it puffy) */
+      inset 2px 4px 8px -2px rgba(255, 255, 255, 0.5),
+      /* Inner bottom shadow (3D thickness) */
+      inset -2px -4px 8px -2px rgba(0, 0, 0, 0.15);
+  }
+  
+  .clay-btn:active {
+    transform: scale(0.96) translateY(2px);
+    box-shadow: 
+      1px 2px 4px -1px rgba(var(--primary), 0.4),
+      inset 1px 2px 4px -1px rgba(255, 255, 255, 0.3),
+      inset -1px -2px 4px -1px rgba(0, 0, 0, 0.1);
+  }
+
+  .dark .clay-btn {
+    box-shadow: 
+      5px 8px 16px -3px rgba(0, 0, 0, 0.5),
+      inset 2px 4px 8px -2px rgba(255, 255, 255, 0.25),
+      inset -2px -4px 8px -2px rgba(0, 0, 0, 0.3);
+  }
+
+  /* Inset/pressed fields (for inputs, track areas) */
+  .clay-inset {
+    @apply bg-muted/50 rounded-2xl border-0;
+    box-shadow: 
+      inset 4px 4px 10px rgba(0, 0, 0, 0.06),
+      inset -4px -4px 10px rgba(255, 255, 255, 0.8);
+  }
+
+  .dark .clay-inset {
+    @apply bg-background border-0;
+    box-shadow: 
+      inset 4px 4px 10px rgba(0, 0, 0, 0.4),
+      inset -2px -2px 8px rgba(255, 255, 255, 0.03);
+  }
+
+  /* 3D Animations */
+  .hover-float {
+    @apply transition-transform duration-300;
+  }
+  .hover-float:hover {
+    transform: translateY(-4px) scale(1.02);
+  }
+}
+
+/* Base styles and smooth scroll */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Blob Animations for Login/Signup Background */
+@keyframes blob1 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(30px, -50px) scale(1.1); }
+  66% { transform: translate(-20px, 20px) scale(0.9); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+@keyframes blob2 {
+  0% { transform: translate(0px, 0px) scale(1); }
+  33% { transform: translate(-50px, 30px) scale(0.9); }
+  66% { transform: translate(20px, -20px) scale(1.1); }
+  100% { transform: translate(0px, 0px) scale(1); }
+}
+
+.animate-blob1 { animation: blob1 10s infinite alternate ease-in-out; }
+.animate-blob2 { animation: blob2 12s infinite alternate ease-in-out; }
